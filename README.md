@@ -19,6 +19,22 @@ The LSTM notebook is the original version of this project. It shows how abstract
 
 ---
 
+## Pipeline
+
+```mermaid
+flowchart LR
+    A[news_summary_more.csv<br/>article → headline] --> B[clean · 80/10/10 split]
+    B --> T5[t5-small<br/>'summarize: ' prefix]
+    B --> LS[Seq2Seq LSTM<br/>+ Bahdanau attention]
+    T5 --> F[Seq2SeqTrainer<br/>best by val ROUGE-L]
+    F --> E[test ROUGE-1/2/L]
+    B --> LEAD[Lead-10 baseline] --> E
+    LS --> V[val loss curve]
+    style F fill:#6a3fb5,color:#fff
+```
+
+---
+
 ## Project Structure
 
 ```
