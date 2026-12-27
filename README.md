@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" width="100%"></p>
+
 # News Headline Generation — T5 vs Seq2Seq LSTM with Attention
 
 Generating a short headline from a news article, with two approaches on the same dataset: a fine-tuned **T5-small** transformer, and a from-scratch **sequence-to-sequence LSTM with Bahdanau attention**.
